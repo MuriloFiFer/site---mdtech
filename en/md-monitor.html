@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Monitor | Real-time MES and industrial monitoring | MD Tech</title>
+  <meta name="description" content="MD Monitor: real-time machine monitoring, production orders, downtime management, availability indicators and a multi-protocol architecture.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#050c1a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MD Tech">
+  <meta property="og:title" content="MD Monitor | Real-time MES and industrial monitoring | MD Tech">
+  <meta property="og:description" content="MD Monitor: real-time machine monitoring, production orders, downtime management, availability indicators and a multi-protocol architecture.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" hreflang="pt-BR" href="../md-monitor.html">
+  <link rel="alternate" hreflang="en" href="../en/md-monitor.html">
+  <link rel="alternate" hreflang="es" href="../es/md-monitor.html">
+  <link rel="alternate" hreflang="x-default" href="../md-monitor.html">
+  <link rel="icon" href="../assets/img/md-symbol-96.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/md-logo-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="../assets/img/tech-bg.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MD Tech", "email": "contato@mdtech.com.br"}</script>
+</head>
+<body data-page="md-monitor">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3v-3l5 3v-3l5 3V4h3v17H3z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="16" width="6" height="6" rx="1.2"/><rect x="16" y="16" width="6" height="6" rx="1.2"/><path d="M12 8v4M5 16v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3a3 3 0 0 0 3 3H14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L21 15"/><path d="M21 20v-5h-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M6 6V5a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12l2-8H6.2"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a4 4 0 0 1 7 0M15 10h3M15 14h3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8L12 3z"/><path d="m19 15 .8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8L19 15z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h0"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h0M7 17.5h0"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4V8z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="m12 2 2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3L12 2z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4.5-6 4-11 7.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3l-4.5 1.5z"/><path d="M9 9.2c.2 2.9 2.6 5.4 5.6 5.7l1.2-1.4-1.9-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-1.9L9 9.2z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5h0M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h0"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8V4z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M7 6a8 8 0 1 0 10 0"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M9 15h6"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h0"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9z"/></symbol>
+</svg>
+
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="index.html" aria-label="MD Tech — Home">
+        <img class="brand__mark" src="../assets/img/md-symbol-96.png" alt="" width="38" height="38">
+        <span class="brand__word">MD <span>Tech</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Main navigation"><a class="nav__link" href="index.html">Home</a><div class="nav__item" data-dd><button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-products" aria-current="page">Products <svg class="icon icon--chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="dropdown" id="dd-products"><div class="dropdown__list"><span class="dropdown__label">MD Tech software</span><a class="dd-item" href="md-monitor.html"><img class="product-card__logo" src="../assets/img/md-symbol-96.png" alt="" width="56" height="56" loading="lazy"><span><span class="dd-item__title">MD Monitor <span class="badge badge--available">Available</span></span><span class="dd-item__text">Real-time industrial intelligence.</span></span></a><a class="dd-item" href="erp-md.html"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span><span class="dd-item__title">ERP MD <span class="badge badge--dev">In development</span></span><span class="dd-item__text">Business management connected to your operation.</span></span></a></div><div class="dropdown__feature"><div><strong>An evolving ecosystem</strong><p>From the shop floor to management: products designed to work together.</p></div><a class="link-arrow" href="produtos.html">View all products <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div></div></div><a class="nav__link" href="solucoes.html">Solutions</a><a class="nav__link" href="tecnologia.html">Technology</a><a class="nav__link" href="sobre.html">About us</a><a class="nav__link" href="contato.html">Contact</a></nav>
+      <div class="nav__actions">
+        <div class="lang" data-dd>
+          <button class="nav__link lang__btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Select language">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang__label">EN</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="lang__menu" id="lang-menu"><a href="../md-monitor.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span>Português</span><span class="lang__code">PT</span></a><a href="../en/md-monitor.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span>English</span><span class="lang__code">EN</span></a><a href="../es/md-monitor.html" hreflang="es" lang="es" data-lang="es"><span>Español</span><span class="lang__code">ES</span></a></div>
+        </div>
+        <a class="btn btn--primary btn--sm btn--cta" href="contato.html#form">Request a demo</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon--x" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mnav" id="mnav">
+    <a class="mnav__link" href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><button class="mnav__link" type="button" aria-expanded="false" data-msub>Products <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="mnav__sub"><a href="md-monitor.html"><span>MD Monitor</span><span class="badge badge--available">Available</span></a><a href="erp-md.html"><span>ERP MD</span><span class="badge badge--dev">In development</span></a><a href="produtos.html"><span>View all products</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div><a class="mnav__link" href="solucoes.html">Solutions <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="mnav__link" href="tecnologia.html">Technology <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="mnav__link" href="sobre.html">About us <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="mnav__link" href="contato.html">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <div class="mnav__cta">
+      <a class="btn btn--primary" href="contato.html#form">Request a demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main">
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__bg-img" data-parallax="0.18"></div><div class="hero__grid"></div><div class="hero__glow" data-parallax="-0.08"></div>
+  </div>
+  <div class="container hero__layout">
+    <div class="hero__copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal><a href="index.html">Home</a><span>/</span><a href="produtos.html">Products</a><span>/</span><span>MD Monitor</span></nav>
+      <div class="chip-row" data-reveal><span class="badge badge--available">Available</span><span class="badge badge--neutral">MES</span></div>
+      <h1 class="display" id="page-title" data-reveal style="--d:.08s">MD Monitor<br><span class="text-gradient">Real-time industrial intelligence.</span></h1>
+      <p class="lead" data-reveal style="--d:.16s">An MES built to connect machines, monitor production processes and turn industrial data into strategic information.</p>
+      <div class="btn-row" data-reveal style="--d:.24s">
+        <a class="btn btn--primary" href="contato.html?produto=md-monitor#form">Request a demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn--ghost" href="#recursos">See features</a>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal="scale" style="--d:.2s" data-tilt>
+      <div class="hero-visual__stage">
+        <div class="ui" role="img" aria-label="Illustrative preview of the MD Monitor dashboard with machine status and timeline">
+  <div class="ui__bar">
+    <img src="../assets/img/md-symbol-96.png" alt="" width="22" height="22">
+    <strong>MD Monitor</strong><i class="ui__sep"></i><span>Dashboard</span>
+    <span class="ui__right"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+  </div>
+  <div class="ui__body">
+    <div class="ui-kpis">
+      <div class="ui-kpi"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span><span><small>Machines</small><b>8</b></span></div>
+      <div class="ui-kpi ui-kpi--g"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span><small>Running</small><b>5</b></span></div>
+      <div class="ui-kpi ui-kpi--r"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg></span><span><small>Stopped</small><b>2</b></span></div>
+      <div class="ui-kpi ui-kpi--b"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><small>Availability</small><b data-count="81.3" data-decimals="1" data-suffix="%">81,3%</b></span></div>
+    </div>
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Line A</b><small>● Real time</small></div>
+      <div class="ui-machines">
+        <div class="ui-machine st-run"><div class="ui-machine__top"><b>Injection 01</b><span class="ui-pill">Running</span></div><span class="ui-machine__time" data-tick="8076">02:14:36</span><small>OP 2291 · running</small></div>
+        <div class="ui-machine st-stop"><div class="ui-machine__top"><b>CNC Lathe 02</b><span class="ui-pill">Stopped</span></div><span class="ui-machine__time" data-tick="412">00:06:52</span><small>Awaiting reason</small></div>
+        <div class="ui-machine st-run"><div class="ui-machine__top"><b>Press 03</b><span class="ui-pill">Running</span></div><span class="ui-machine__time" data-tick="3321">00:55:21</span><small>OP 2294 · running</small></div>
+        <div class="ui-machine st-setup"><div class="ui-machine__top"><b>Machining 04</b><span class="ui-pill">Setup</span></div><span class="ui-machine__time" data-tick="1105">00:18:25</span><small>Setup</small></div>
+        <div class="ui-machine st-run"><div class="ui-machine__top"><b>Extruder 05</b><span class="ui-pill">Running</span></div><span class="ui-machine__time" data-tick="15610">04:20:10</span><small>OP 2287 · running</small></div>
+        <div class="ui-machine st-off"><div class="ui-machine__top"><b>Bender 06</b><span class="ui-pill">Disconnected</span></div><span class="ui-machine__time">—</span><small>No collector signal</small></div>
+      </div>
+    </div>
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Operational timeline</b><small>06:00 — 14:00</small></div>
+      <div class="ui-timeline grow-x" data-reveal>
+        <i class="st-run" style="width:30%"></i><i class="st-stop" style="width:4%"></i><i class="st-run" style="width:22%"></i><i class="st-setup" style="width:6%"></i><i class="st-run" style="width:18%"></i><i class="st-off" style="width:8%"></i><i class="st-run" style="width:12%"></i>
+      </div>
+      <div class="ui-timeline-labels"><span>06:00</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span></div>
+    </div>
+  </div>
+</div>
+
+        <div class="float-card float-card--a float-y">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span><strong>Connected machines</strong>Status updated live</span>
+        </div>
+      </div>
+      <span class="illustrative">Illustrative interface · sample data</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="recursos" aria-labelledby="feat-title">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Features</span>
+        <h2 class="h2" id="feat-title" data-reveal>Everything that happens in production, recorded and visible.</h2>
+      </div>
+      <div class="stack" data-reveal>
+        <p class="lead">Features built from the real routine of the shop floor, each with its maturity status shown.</p>
+        <div class="legend"><span class="badge badge--available">Available</span><span class="badge badge--homolog">In validation</span></div>
+      </div>
+    </div>
+    <div class="grid-3"><article class="card card--spot feature" data-reveal style="--d:0.00s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span><span class="badge badge--available">Available</span></div><h3>Real-time machine monitoring</h3><p>Running and stop states received from devices and updated live, showing machines running, stopped or disconnected.</p></article><article class="card card--spot feature" data-reveal style="--d:0.07s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="badge badge--available">Available</span></div><h3>Production order control</h3><p>Orders with pause, resume and multiple runs, linking each machine's events to the corresponding order.</p></article><article class="card card--spot feature" data-reveal style="--d:0.14s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="badge badge--available">Available</span></div><h3>Availability indicators</h3><p>Operational availability weighted by running, stopped and maintenance time, separating disconnection and unmonitored time.</p></article><article class="card card--spot feature" data-reveal style="--d:0.00s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="badge badge--available">Available</span></div><h3>Downtime and reason management</h3><p>Pending reason entries, configurable reasons, per-machine tolerance and micro-stop history.</p></article><article class="card card--spot feature" data-reveal style="--d:0.07s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="badge badge--available">Available</span></div><h3>Operational timeline</h3><p>Timeline by machine and by line, built with the same intervals used to calculate the indicators.</p></article><article class="card card--spot feature" data-reveal style="--d:0.14s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="badge badge--available">Available</span></div><h3>Production performance analysis</h3><p>Downtime Pareto, consolidation by line, per-machine detail and CSV data export.</p></article><article class="card card--spot feature" data-reveal style="--d:0.00s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span><span class="badge badge--available">Available</span></div><h3>Device monitoring</h3><p>Heartbeat, timeout and disconnected state for collectors, with an inventory of detected devices.</p></article><article class="card card--spot feature" data-reveal style="--d:0.07s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></span><span class="badge badge--available">Available</span></div><h3>Communication with industrial equipment</h3><p>Field-validated serial communication with compatible collectors installed on machines.</p></article><article class="card card--spot feature" data-reveal style="--d:0.14s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg></span><span class="badge badge--homolog">In validation</span></div><h3>Multi-protocol architecture</h3><p>Driver layer with a single event contract. Modbus RTU/TCP, MQTT, OPC UA and MTConnect implemented, in validation with real equipment.</p></article><article class="card card--spot feature" data-reveal style="--d:0.00s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="badge badge--homolog">In validation</span></div><h3>ERP integration</h3><p>Integration core with JSON, XML, CSV, shared-folder and REST API connectors, persistent queue and retry. Commercial integration awaiting validation.</p></article><article class="card card--spot feature" data-reveal style="--d:0.07s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg></span><span class="badge badge--available">Available</span></div><h3>Panel Mode for TVs</h3><p>Read-only view for shop-floor TVs and monitors, with automatic indicator rotation and scope by plant or line.</p></article><article class="card card--spot feature" data-reveal style="--d:0.14s"><div class="feature__top"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="badge badge--available">Available</span></div><h3>Security and governance</h3><p>Access profiles, plant isolation, technical logs with retention, controlled backup and restore.</p></article></div>
+  </div>
+</section>
+
+<section class="section" id="interfaces" aria-labelledby="ui-title">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="eyebrow" data-reveal>Interfaces</span>
+      <h2 class="h2" id="ui-title" data-reveal>Explore the MD Monitor screens.</h2>
+      <p class="lead" data-reveal>Operational dashboard, indicators, production orders, downtime and devices: a clear interface designed for operators and managers alike.</p>
+    </div>
+    <div class="tabs" data-tabs data-reveal>
+      <div class="tabs__list" role="tablist" aria-label="Explore the MD Monitor screens.">
+        <button class="tabs__btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg> Dashboard</button>
+        <button class="tabs__btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> Indicators</button>
+        <button class="tabs__btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg> Production orders</button>
+        <button class="tabs__btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg> Downtime</button>
+        <button class="tabs__btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg> Devices</button>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1"><div class="ui" role="img" aria-label="Illustrative preview of the MD Monitor dashboard with machine status and timeline">
+  <div class="ui__bar">
+    <img src="../assets/img/md-symbol-96.png" alt="" width="22" height="22">
+    <strong>MD Monitor</strong><i class="ui__sep"></i><span>Dashboard</span>
+    <span class="ui__right"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+  </div>
+  <div class="ui__body">
+    <div class="ui-kpis">
+      <div class="ui-kpi"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span><span><small>Machines</small><b>8</b></span></div>
+      <div class="ui-kpi ui-kpi--g"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span><span><small>Running</small><b>5</b></span></div>
+      <div class="ui-kpi ui-kpi--r"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg></span><span><small>Stopped</small><b>2</b></span></div>
+      <div class="ui-kpi ui-kpi--b"><span class="ui-kpi__ic"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><small>Availability</small><b data-count="81.3" data-decimals="1" data-suffix="%">81,3%</b></span></div>
+    </div>
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Line A</b><small>● Real time</small></div>
+      <div class="ui-machines">
+        <div class="ui-machine st-run"><div class="ui-machine__top"><b>Injection 01</b><span class="ui-pill">Running</span></div><span class="ui-machine__time" data-tick="8076">02:14:36</span><small>OP 2291 · running</small></div>
+        <div class="ui-machine st-stop"><div class="ui-machine__top"><b>CNC Lathe 02</b><span class="ui-pill">Stopped</span></div><span class="ui-machine__time" data-tick="412">00:06:52</span><small>Awaiting reason</small></div>
+        <div class="ui-machine st-run"><div class="ui-machine__top"><b>Press 03</b><span class="ui-pill">Running</span></div><span class="ui-machine__time" data-tick="3321">00:55:21</span><small>OP 2294 · running</small></div>
+        <div class="ui-machine st-setup"><div class="ui-machine__top"><b>Machining 04</b><span class="ui-pill">Setup</span></div><span class="ui-machine__time" data-tick="1105">00:18:25</span><small>Setup</small></div>
+        <div class="ui-machine st-run"><div class="ui-machine__top"><b>Extruder 05</b><span class="ui-pill">Running</span></div><span class="ui-machine__time" data-tick="15610">04:20:10</span><small>OP 2287 · running</small></div>
+        <div class="ui-machine st-off"><div class="ui-machine__top"><b>Bender 06</b><span class="ui-pill">Disconnected</span></div><span class="ui-machine__time">—</span><small>No collector signal</small></div>
+      </div>
+    </div>
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Operational timeline</b><small>06:00 — 14:00</small></div>
+      <div class="ui-timeline grow-x" data-reveal>
+        <i class="st-run" style="width:30%"></i><i class="st-stop" style="width:4%"></i><i class="st-run" style="width:22%"></i><i class="st-setup" style="width:6%"></i><i class="st-run" style="width:18%"></i><i class="st-off" style="width:8%"></i><i class="st-run" style="width:12%"></i>
+      </div>
+      <div class="ui-timeline-labels"><span>06:00</span><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span></div>
+    </div>
+  </div>
+</div>
+</div>
+      <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden><div style="max-width:1080px;margin-inline:auto"><figure class="frame" style="margin:0">
+  <div class="frame__bar"><i></i><i></i><i></i><span>MD Monitor · Indicators</span></div>
+  <img src="../assets/img/md-monitor-indicadores.jpg" alt="MD Monitor Indicators screen with status distribution and availability" width="1600" height="900" loading="lazy" decoding="async">
+</figure>
+</div></div>
+      <div class="tabs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden><div class="ui" role="img" aria-label="Illustrative preview of the MD Monitor production orders screen">
+  <div class="ui__bar">
+    <img src="../assets/img/md-symbol-96.png" alt="" width="22" height="22">
+    <strong>MD Monitor</strong><i class="ui__sep"></i><span>Production orders</span>
+    <span class="ui__right"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+  </div>
+  <div class="ui__body">
+    <div class="ui-flex" style="justify-content:space-between">
+      <span class="ui-flex"><span class="ui-select">Plant 1 ▾</span><span class="ui-select">Line A ▾</span></span>
+      <span class="ui-btn">+ New order</span>
+    </div>
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Shift orders</b><small>Today</small></div>
+      <div class="ui-rows" style="--cols:.7fr 1.2fr 1fr .8fr">
+        <div class="ui-row ui-row--head"><span>OP</span><span>Machine</span><span>Status</span><span>Runs</span></div>
+        <div class="ui-row"><b>2291</b><span>Injection 01</span><span class="ui-pill st-run">Running</span><span>1</span></div>
+        <div class="ui-row"><b>2294</b><span>Press 03</span><span class="ui-pill st-run">Running</span><span>2</span></div>
+        <div class="ui-row"><b>2290</b><span>Machining 04</span><span class="ui-pill st-setup">Paused</span><span>1</span></div>
+        <div class="ui-row"><b>2287</b><span>Extruder 05</span><span class="ui-pill st-run">Running</span><span>3</span></div>
+        <div class="ui-row"><b>2296</b><span>CNC Lathe 02</span><span class="ui-pill st-blue">Waiting</span><span>0</span></div>
+        <div class="ui-row"><b>2284</b><span>Bender 06</span><span class="ui-pill st-off">Completed</span><span>2</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+      <div class="tabs__panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden><div class="ui" role="img" aria-label="Illustrative preview of the MD Monitor downtime and reason-entry screen">
+  <div class="ui__bar">
+    <img src="../assets/img/md-symbol-96.png" alt="" width="22" height="22">
+    <strong>MD Monitor</strong><i class="ui__sep"></i><span>Downtime</span>
+    <span class="ui__right"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+  </div>
+  <div class="ui__body">
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Pending entries</b><small>3 pending</small></div>
+      <div class="ui-rows" style="--cols:1.1fr .7fr .7fr 1.4fr">
+        <div class="ui-row ui-row--head"><span>Machine</span><span>Start</span><span>Duration</span><span>Reason</span></div>
+        <div class="ui-row"><b>CNC Lathe 02</b><span>13:58</span><span>00:06:52</span><span class="ui-flex"><span class="ui-select" style="flex:1">Select reason ▾</span><span class="ui-btn">Submit</span></span></div>
+        <div class="ui-row"><b>Machining 04</b><span>13:41</span><span>00:18:25</span><span class="ui-select">Setup ✓</span></div>
+        <div class="ui-row"><b>Injection 01</b><span>11:02</span><span>00:04:10</span><span class="ui-select">Material shortage ✓</span></div>
+      </div>
+    </div>
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Downtime Pareto</b><small>Today</small></div>
+      <div class="ui-rows" style="--cols:1.2fr 2fr .5fr">
+        <div class="ui-row"><span>Setup</span><span class="ui-bar"><i class="grow-x" style="--w:100%;--st:#dc2626"></i></span><b>38%</b></div>
+        <div class="ui-row"><span>Material shortage</span><span class="ui-bar"><i class="grow-x" style="--w:63%;--st:#dc2626;--d:.3s"></i></span><b>24%</b></div>
+        <div class="ui-row"><span>Maintenance</span><span class="ui-bar"><i class="grow-x" style="--w:47%;--st:#d97706;--d:.4s"></i></span><b>18%</b></div>
+        <div class="ui-row"><span>Process adjustment</span><span class="ui-bar"><i class="grow-x" style="--w:32%;--st:#d97706;--d:.5s"></i></span><b>12%</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+      <div class="tabs__panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden><div class="ui" role="img" aria-label="Illustrative preview of the MD Monitor devices screen">
+  <div class="ui__bar">
+    <img src="../assets/img/md-symbol-96.png" alt="" width="22" height="22">
+    <strong>MD Monitor</strong><i class="ui__sep"></i><span>Devices</span>
+    <span class="ui__right"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
+  </div>
+  <div class="ui__body">
+    <div class="ui-panel">
+      <div class="ui-panel__head"><b>Collectors and equipment</b><small>Heartbeat and timeout</small></div>
+      <div class="ui-rows" style="--cols:1.3fr 1fr 1fr .8fr">
+        <div class="ui-row ui-row--head"><span>Device</span><span>Protocol</span><span>Status</span><span>Last signal</span></div>
+        <div class="ui-row"><b>Collector 01</b><span>Serial</span><span class="ui-pill st-run">Online</span><span>2 s</span></div>
+        <div class="ui-row"><b>Collector 02</b><span>Serial</span><span class="ui-pill st-run">Online</span><span>1 s</span></div>
+        <div class="ui-row"><b>Collector 03</b><span>Serial</span><span class="ui-pill st-off">Disconnected</span><span>Timeout</span></div>
+        <div class="ui-row"><b>PLC Line B</b><span>Modbus TCP</span><span class="ui-pill st-blue">Validation</span><span>—</span></div>
+        <div class="ui-row"><b>IIoT Gateway</b><span>MQTT</span><span class="ui-pill st-blue">Validation</span><span>—</span></div>
+        <div class="ui-row"><b>OPC Server</b><span>OPC UA</span><span class="ui-pill st-blue">Validation</span><span>—</span></div>
+      </div>
+    </div>
+    <div class="ui-split">
+      <div class="ui-panel">
+        <div class="ui-panel__head"><b>Recent events</b><small>RUN / STOP</small></div>
+        <div class="ui-rows" style="--cols:.8fr 1fr 1fr">
+          <div class="ui-row"><span>13:58:02</span><b>CNC Lathe 02</b><span class="ui-pill st-stop">STOP</span></div>
+          <div class="ui-row"><span>13:41:17</span><b>Machining 04</b><span class="ui-pill st-stop">STOP</span></div>
+          <div class="ui-row"><span>13:20:44</span><b>Press 03</b><span class="ui-pill st-run">RUN</span></div>
+        </div>
+      </div>
+      <div class="ui-panel">
+        <div class="ui-panel__head"><b>Stop tolerance</b><small>per machine</small></div>
+        <div class="ui-rows" style="--cols:1fr auto">
+          <div class="ui-row"><b>Injection 01</b><span>120 s</span></div>
+          <div class="ui-row"><b>CNC Lathe 02</b><span>90 s</span></div>
+          <div class="ui-row"><b>Press 03</b><span>180 s</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+    </div>
+    <p class="caption" style="justify-content:center"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> Compositions based on MD Monitor screens, using sample data for demonstration.</p>
+  </div>
+</section>
+
+<section class="section section--graphite" id="protocolos" aria-labelledby="proto-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow" data-reveal>Industrial communication</span>
+      <h2 class="h2" id="proto-title" data-reveal>Multi-protocol architecture.</h2>
+      <p class="lead" data-reveal>A layer of independent drivers connects MD Monitor to different equipment without spreading protocol-specific logic across the system. Every protocol delivers events in the same internal format.</p>
+      <div class="note note--info" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Serial communication is validated in the field. The other drivers are implemented and verified by automated tests, and are being validated with real equipment and servers.</span></div>
+    </div>
+    <div class="table-wrap" data-reveal="right">
+      <table class="table">
+        <thead><tr><th>Protocol</th><th>Typical use</th><th>Status</th></tr></thead>
+        <tbody><tr><td>Serial</td><td>Dedicated collectors installed on machines</td><td><span class="badge badge--available">Available</span></td></tr><tr><td>Modbus RTU</td><td>PLCs and equipment on RS-485 serial networks</td><td><span class="badge badge--homolog">In validation</span></td></tr><tr><td>Modbus TCP</td><td>PLCs and equipment on Ethernet networks</td><td><span class="badge badge--homolog">In validation</span></td></tr><tr><td>MQTT</td><td>IIoT gateways and sensors via broker</td><td><span class="badge badge--homolog">In validation</span></td></tr><tr><td>OPC UA</td><td>OPC UA servers on PLCs, SCADA and machines</td><td><span class="badge badge--homolog">In validation</span></td></tr><tr><td>MTConnect</td><td>Compatible CNC machine tools</td><td><span class="badge badge--homolog">In validation</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="perfis" aria-labelledby="prof-title">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow" data-reveal>Access profiles</span>
+      <h2 class="h2" id="prof-title" data-reveal>The right information for each person.</h2>
+      <p class="lead" data-reveal>Role-based access control, enforced on the server, scoped by plant or line.</p>
+    </div>
+    <div class="profiles">
+      <div class="profile" data-reveal><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Master</h3><p>Full administration: users, backup, restore, technical logs and global settings.</p></div>
+      <div class="profile" data-reveal style="--d:.07s"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><h3>Manager</h3><p>Operational management of the plants and lines under their responsibility.</p></div>
+      <div class="profile" data-reveal style="--d:.14s"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span><h3>Operator</h3><p>Operation of assigned machines, pending items and downtime reason entries.</p></div>
+      <div class="profile" data-reveal style="--d:.21s"><span class="icon-tile icon-tile--sm"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg></span><h3>Panel</h3><p>Read-only view for TVs, monitors, tablets and smartphones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="roadmap" aria-labelledby="road-title">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Product maturity</span>
+        <h2 class="h2" id="road-title" data-reveal>What's ready and what comes next.</h2>
+      </div>
+      <p class="lead" data-reveal>MD Monitor evolves continuously. We clearly show what is already in operation and what is on the roadmap.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap__col roadmap__col--ok" data-reveal>
+        <span class="badge badge--available">Available</span>
+        <h3>In operation</h3>
+        <ul><li>Machine and collector operational dashboard</li><li>Production orders with pause and resume</li><li>Downtime, reasons and entries</li><li>Availability, Pareto and timeline</li><li>Panel Mode for TVs</li><li>Operational history and CSV export</li><li>Backup, restore and licensing</li></ul>
+      </div>
+      <div class="roadmap__col roadmap__col--homolog" data-reveal style="--d:.08s">
+        <span class="badge badge--homolog">In validation</span>
+        <h3>Implemented, in validation</h3>
+        <ul><li>Modbus RTU and Modbus TCP drivers</li><li>MQTT driver</li><li>OPC UA driver</li><li>MTConnect driver</li><li>ERP integration core</li></ul>
+      </div>
+      <div class="roadmap__col roadmap__col--plan" data-reveal style="--d:.16s">
+        <span class="badge badge--planned">Planned</span>
+        <h3>Next steps</h3>
+        <ul><li>OEE indicators</li><li>Produced quantity and scrap</li><li>Advanced management reports</li><li>Executive dashboard</li><li>Online updates</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="deploy-title">
+  <div class="container split">
+    <div class="stack">
+      <span class="eyebrow" data-reveal>Deployment</span>
+      <h2 class="h2" id="deploy-title" data-reveal>Installed on-site. Your data stays in your company.</h2>
+      <p class="lead" data-reveal>MD Monitor runs on the plant's own network and is accessed through the browser, with no internet dependency to operate.</p>
+    </div>
+    <ul class="check-list" data-reveal="right"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Installed on a Windows server or computer on the local network</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Browser access on computers, tablets, smartphones and TVs</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Data stored locally, under the company's control</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Updates via official package verified by manifest and checksums</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Automatic backup before any restore</span></li></ul>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal="scale">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="cta-band__inner">
+        <div class="stack">
+          <span class="eyebrow">Next step</span>
+          <h2 class="h2" id="cta-title">Ready to transform your operation?</h2>
+          <p class="lead">See MD Monitor working with the reality of your plant and talk to the people who build it.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--light" href="contato.html#form">Request a demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn--ghost" href="contato.html">Talk to MD Tech</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="MD Tech">
+            <img class="brand__mark" src="../assets/img/md-symbol-96.png" alt="" width="38" height="38" loading="lazy">
+            <span class="brand__word">MD <span>Tech</span></span>
+          </a>
+          <p>Technology to connect operations, turn data into decisions and drive the evolution of industry and business management.</p>
+          
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="produtos.html">Products</a></li>
+            <li><a href="solucoes.html">Solutions</a></li>
+            <li><a href="tecnologia.html">Technology</a></li>
+            <li><a href="sobre.html">About us</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Products</h4>
+          <ul><li><a href="md-monitor.html">MD Monitor</a></li><li><a href="erp-md.html">ERP MD</a></li><li><a href="produtos.html">View all products</a></li></ul>
+        </div>
+        <div class="footer__col">
+          <h4>Solutions</h4>
+          <ul><li><a href="solucoes.html#i40">Industry 4.0</a></li><li><a href="solucoes.html#monitoring">Industrial monitoring</a></li><li><a href="solucoes.html#production">Production management</a></li><li><a href="solucoes.html#business">Business management</a></li><li><a href="solucoes.html#automation">Process automation</a></li></ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <ul><li><a href="mailto:contato@mdtech.com.br">contato@mdtech.com.br</a></li><li><a href="contato.html">Contact page</a></li><li><a href="contato.html#form">Request a demo</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 MD Tech. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="privacidade.html">Privacy policy</a>
+          <a href="termos.html">Terms of use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.MD_CONFIG={"whatsapp": "", "email": "contato@mdtech.com.br", "formEndpoint": "", "lang": "en"};</script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
